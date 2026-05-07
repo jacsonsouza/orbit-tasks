@@ -21,5 +21,16 @@
         "react-dom": "^18.2.0",
         "tailwindcss": "^4.2.4",
         "vite": "^8.0.0"
+    },
+    "dependencies": {
+        "@lexical/code": "^0.44.0",
+        "@lexical/link": "^0.44.0",
+        "@lexical/list": "^0.44.0",
+        "@lexical/react": "^0.44.0",
+        "@lexical/rich-text": "^0.44.0",
+        "@lexical/selection": "^0.44.0",
+        "@lexical/utils": "^0.44.0",
+        "lexical": "^0.44.0",
+        "prismjs": "^1.30.0"
     }
 }

@@ -35,7 +35,7 @@ class StoreTaskRequest extends FormRequest
 
             'description' => [
                 'nullable',
-                'array',
+                'string',
             ],
 
             'status' => [
@@ -50,7 +50,7 @@ class StoreTaskRequest extends FormRequest
 
             'due_date' => [
                 'nullable',
-                'date_format:H:i',
+                'date_format:Y-m-d\TH:i',
             ],
         ];
     }

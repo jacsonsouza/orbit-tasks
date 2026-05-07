@@ -32,7 +32,7 @@ class TaskController extends Controller
      */
     public function store(StoreTaskRequest $request, User $user)
     {
-        $user->tasks()->create($request->validated());
+        $request->user()->tasks()->create($request->validated());
 
         return back()->with('success', 'Tarefa criada com sucesso.');
     }
