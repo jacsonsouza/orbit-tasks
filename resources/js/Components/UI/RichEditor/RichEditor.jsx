@@ -45,9 +45,13 @@ const theme = {
     },
 };
 
-export default function RichEditor({ value, onChange }) {
+export default function RichEditor({
+    value,
+    onChange,
+    namespace = "RichEditor",
+}) {
     const initialConfig = {
-        namespace: "MyEditor",
+        namespace,
         theme,
 
         editorState: value || undefined,
@@ -93,6 +97,7 @@ export default function RichEditor({ value, onChange }) {
                                 const jsonString = JSON.stringify(
                                     editorState.toJSON(),
                                 );
+
                                 onChange?.(jsonString);
                             });
                         }}

@@ -109,6 +109,7 @@ export default function Dashboard() {
 
                 {selectedTask && (
                     <TaskAside
+                        key={selectedTask.id}
                         task={selectedTask}
                         onClose={() => setSelectedTask(null)}
                     />
