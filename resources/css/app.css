@@ -86,4 +86,8 @@
         @apply inline-flex items-center justify-center gap-2
          bg-orbit-accent text-orbit-light font-bold py-3.5 px-7 rounded-xl cursor-pointer hover:bg-orbit-accent/80;
     }
+
+    .scroll-hidden {
+        @apply [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden;
+    }
 }

@@ -6,7 +6,7 @@ import TaskForm from "./Partials/Form";
 export default function Create() {
     return (
         <AuthenticatedLayout>
-            <div className="max-w-225 mx-auto">
+            <div className="flex-1 overflow-y-auto p-8 scroll-hidden max-w-225 mx-auto">
                 <div className="mb-12 text-center">
                     <h1 className="text-5xl font-bold tracking-tighter mb-4">
                         Criar nova tarefa
