@@ -1,7 +1,7 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Icon } from "@iconify/react";
-import { Head, useForm, usePage } from "@inertiajs/react";
-import { useState } from "react";
+import { Head, router, useForm, usePage } from "@inertiajs/react";
+import { useEffect, useState } from "react";
 import TaskAside from "./Partials/TaskAside";
 import TaskSection from "./Partials/TaskSection";
 
@@ -22,14 +22,25 @@ export default function Dashboard() {
         form.post(route("tasks.store"), { onSuccess: () => form.reset() });
     }
 
+    useEffect(() => {
+        const removeEventListener = router.on("success", (event) => {
+            if (selectedTask) {
+                const taskExists = tasks.some((t) => t.id === selectedTask.id);
+                if (!taskExists) setSelectedTask(null);
+            }
+        });
+
+        return () => removeEventListener();
+    }, [tasks, selectedTask]);
+
     return (
         <AuthenticatedLayout>
             <Head title="Dashboard" />
 
             <div className="flex flex-1 min-h-0">
                 <section className="flex-1 flex flex-col min-w-0">
-                    <div className="flex-1 overflow-y-auto p-8 scroll-hidden">
-                        <div className="mb-8">
+                    <div className="flex-1 overflow-y-auto px-8 scroll-hidden">
+                        <div className="my-8">
                             <h1 className="text-3xl font-bold mb-1">
                                 Bom dia, {user.name}!
                             </h1>
@@ -43,7 +54,26 @@ export default function Dashboard() {
                             </p>
                         </div>
 
-                        {/* filtros */}
+                        <div className="sticky top-0 z-10 flex items-center gap-3 mb-6 py-4 bg-[#09090b]">
+                            <button className="px-4 py-1.5 rounded-full border border-zinc-800 text-xs font-medium bg-zinc-900 text-white">
+                                Tudo
+                            </button>
+
+                            <button className="px-4 py-1.5 rounded-full border border-transparent text-xs font-medium text-zinc-500 hover:border-zinc-800 hover:bg-zinc-900 transition-all">
+                                Pendentes
+                            </button>
+
+                            <button className="px-4 py-1.5 rounded-full border border-transparent text-xs font-medium text-zinc-500 hover:border-zinc-800 hover:bg-zinc-900 transition-all">
+                                Concluídas
+                            </button>
+
+                            <span className="h-4 w-px bg-zinc-800 mx-2"></span>
+
+                            <button className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-orange-500 transition-colors">
+                                <Icon icon="lucide:filter" />
+                                Filtros
+                            </button>
+                        </div>
 
                         <div className="space-y-10">
                             <TaskSection

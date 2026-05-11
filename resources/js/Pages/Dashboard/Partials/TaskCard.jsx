@@ -1,4 +1,5 @@
 import { Icon } from "@iconify/react";
+import { router } from "@inertiajs/react";
 
 export default function TaskCard({ task, onSelect }) {
     return (
@@ -22,7 +23,7 @@ export default function TaskCard({ task, onSelect }) {
             </button>
 
             <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-4 mb-1">
+                <div className="flex items-center justify-between gap-4 mb-4">
                     <h4 className="truncate">{task.title}</h4>
 
                     <span className="text-xs text-zinc-500 flex items-center gap-1 shrink-0">
@@ -31,16 +32,21 @@ export default function TaskCard({ task, onSelect }) {
                     </span>
                 </div>
 
-                <p className="text-sm text-zinc-500 mb-3 line-clamp-1">
-                    Revisar os componentes de Kanban e Calendário de acordo com
-                    o feedback do cliente.
-                </p>
-
-                <div className="flex items-center gap-3">
+                <div className="flex items-center justify-between gap-3">
                     <span className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-zinc-800 text-[10px] text-zinc-300">
                         <Icon icon="lucide:tag" className="text-orbit-accent" />
                         Trabalho
                     </span>
+
+                    <button
+                        className="p-1.5 text-zinc-500 opacity-0 group-hover:opacity-100 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            router.delete(route("tasks.destroy", task.id));
+                        }}
+                    >
+                        <Icon icon="lucide:trash-2" />
+                    </button>
                 </div>
             </div>
         </div>
