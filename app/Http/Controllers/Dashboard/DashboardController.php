@@ -14,7 +14,7 @@ class DashboardController extends Controller
     {
         $tasks = $request->user()->tasks()->get();
 
-        return Inertia::render('Dashboard/index', [
+        return Inertia::render('Dashboard/Index', [
             'tasks' => TaskResource::collection($tasks),
         ]);
     }

@@ -4,10 +4,16 @@ export default function TaskSection({
     title,
     tasks,
     important = false,
-    onSelectTask,
+    selectedTaskIds,
+    onOpenTask,
+    onToggleTask,
 }) {
+    if (tasks.length === 0) {
+        return null;
+    }
+
     return (
-        <div>
+        <section>
             <div className="flex items-center gap-3 mb-4">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-500">
                     {title}
@@ -25,10 +31,12 @@ export default function TaskSection({
                     <TaskCard
                         key={task.id}
                         task={task}
-                        onSelect={() => onSelectTask(task)}
+                        selected={selectedTaskIds.has(task.id)}
+                        onOpen={() => onOpenTask(task)}
+                        onToggle={() => onToggleTask(task.id)}
                     />
                 ))}
             </div>
-        </div>
+        </section>
     );
 }

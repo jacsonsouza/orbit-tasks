@@ -9,6 +9,7 @@ export default function TaskAside({ task, onClose }) {
         description: task.description ?? "",
         status: task.status ?? "pending",
         priority: task.priority ?? "medium",
+        due_date: task.due_date ?? "",
     });
 
     const [isSaving, setIsSaving] = useState(false);
@@ -22,6 +23,7 @@ export default function TaskAside({ task, onClose }) {
             description: task.description ?? "",
             status: task.status ?? "pending",
             priority: task.priority ?? "medium",
+            due_date: task.due_date ?? "",
         });
 
         firstRender.current = true;
@@ -138,6 +140,28 @@ export default function TaskAside({ task, onClose }) {
                             </select>
                         </div>
                     </div>
+                </div>
+
+                <div>
+                    <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-widest mb-4">
+                        Datas
+                    </p>
+
+                    <input
+                        type="datetime-local"
+                        value={
+                            data.due_date
+                                ? new Date(data.due_date)
+                                      .toLocaleString("sv")
+                                      .replace(" ", "T")
+                                      .slice(0, 16)
+                                : ""
+                        }
+                        onChange={(e) =>
+                            updateField("due_date", e.target.value)
+                        }
+                        className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-orbit-light focus:outline-none focus:border-orange-500"
+                    />
                 </div>
 
                 <div>

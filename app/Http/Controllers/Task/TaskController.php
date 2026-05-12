@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Task;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Task\StoreTaskRequest;
 use App\Http\Requests\Task\UpdateTaskRequest;
+use App\Http\Resources\Task\TaskResource;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -17,7 +18,11 @@ class TaskController extends Controller
      */
     public function index()
     {
-        //
+        $tasks = auth()->user()->tasks()->get();
+
+        return Inertia::render('Tasks/Index', [
+            'tasks' => TaskResource::collection($tasks),
+        ]);
     }
 
     /**
@@ -25,7 +30,7 @@ class TaskController extends Controller
      */
     public function create()
     {
-        return Inertia::render('Task/Create');
+        return Inertia::render('Tasks/Create');
     }
 
     /**

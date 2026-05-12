@@ -1,7 +1,7 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 
 import RichEditor from "@/Components/UI/RichEditor/RichEditor";
-import TaskForm from "./Partials/Form";
+import TaskForm from "./Components/Form";
 
 export default function Create() {
     return (
