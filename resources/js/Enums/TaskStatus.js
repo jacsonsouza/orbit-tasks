@@ -3,3 +3,5 @@ const TaskStatus = Object.freeze({
     Completed: "completed",
     Archived: "archived",
 });
+
+export default TaskStatus;

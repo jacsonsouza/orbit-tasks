@@ -1,9 +1,14 @@
 import RichEditor from "@/Components/UI/RichEditor/RichEditor";
+import TaskPriority from "@/Enums/TaskPriority";
+import TaskStatus from "@/Enums/TaskStatus";
 import { Icon } from "@iconify/react";
 import { router } from "@inertiajs/react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function TaskAside({ task, onClose }) {
+    const { t } = useTranslation();
+
     const [data, setData] = useState({
         title: task.title ?? "",
         description: task.description ?? "",
@@ -114,11 +119,13 @@ export default function TaskAside({ task, onClose }) {
                                 }
                                 className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-orbit-light focus:outline-none focus:border-orange-500"
                             >
-                                <option value="pending">Pendente</option>
-                                <option value="in_progress">
-                                    Em progresso
-                                </option>
-                                <option value="completed">Concluída</option>
+                                {Object.entries(TaskStatus).map(
+                                    ([key, value]) => (
+                                        <option key={key} value={value}>
+                                            {t(`tasks.status.${value}`)}
+                                        </option>
+                                    ),
+                                )}
                             </select>
                         </div>
 
@@ -134,9 +141,13 @@ export default function TaskAside({ task, onClose }) {
                                 }
                                 className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-orbit-light focus:outline-none focus:border-orange-500"
                             >
-                                <option value="low">Baixa</option>
-                                <option value="medium">Média</option>
-                                <option value="high">Alta</option>
+                                {Object.entries(TaskPriority).map(
+                                    ([key, value]) => (
+                                        <option key={key} value={value}>
+                                            {t(`tasks.priority.${value}`)}
+                                        </option>
+                                    ),
+                                )}
                             </select>
                         </div>
                     </div>

@@ -1,0 +1,16 @@
+{
+    "tasks": {
+        "priority": {
+            "low": "Low",
+            "medium": "Medium",
+            "high": "High",
+            "urgent": "Urgent"
+        },
+
+        "status": {
+            "pending": "Pending",
+            "completed": "Completed",
+            "archived": "Archived"
+        }
+    }
+}
