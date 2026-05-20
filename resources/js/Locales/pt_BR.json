@@ -1,4 +1,30 @@
 {
+    "pages": {
+        "tasks": {
+            "title": "Tarefas",
+
+            "components": {
+                "task_aside": {
+                    "title": "Detalhes da tarefa",
+                    "autosave": "Salvo automaticamente",
+                    "saving": "Salvando...",
+                    "archive": "Arquivar tarefa",
+
+                    "sections": {
+                        "status_priority": "Status e prioridade",
+                        "dates": "Datas",
+                        "description": "Descrição"
+                    },
+
+                    "fields": {
+                        "status": "Status",
+                        "priority": "Prioridade"
+                    }
+                }
+            }
+        }
+    },
+
     "tasks": {
         "priority": {
             "low": "Baixa",

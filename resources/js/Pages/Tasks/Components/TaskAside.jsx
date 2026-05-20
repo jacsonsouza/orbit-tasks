@@ -1,38 +1,31 @@
 import RichEditor from "@/Components/UI/RichEditor/RichEditor";
+import Select from "@/Components/UI/Select";
 import TaskPriority from "@/Enums/TaskPriority";
 import TaskStatus from "@/Enums/TaskStatus";
+import useScopedT from "@/hooks/useScopedT";
 import { Icon } from "@iconify/react";
-import { router } from "@inertiajs/react";
-import { useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useForm } from "@inertiajs/react";
+import { useEffect, useRef } from "react";
 
-export default function TaskAside({ task, onClose }) {
-    const { t } = useTranslation();
-
-    const [data, setData] = useState({
+function initialTaskData(task) {
+    return {
         title: task.title ?? "",
         description: task.description ?? "",
-        status: task.status ?? "pending",
-        priority: task.priority ?? "medium",
-        due_date: task.due_date ?? "",
-    });
+        status: task.status ?? TaskStatus.Pending,
+        priority: task.priority ?? TaskPriority.Medium,
+        due_date: task.due_date?.slice(0, 16) ?? "",
+    };
+}
 
-    const [isSaving, setIsSaving] = useState(false);
-    const [wasSaved, setWasSaved] = useState(false);
-
+export default function TaskAside({ task, onClose }) {
+    const t = useScopedT("pages.tasks.components.task_aside");
     const firstRender = useRef(true);
 
-    useEffect(() => {
-        setData({
-            title: task.title ?? "",
-            description: task.description ?? "",
-            status: task.status ?? "pending",
-            priority: task.priority ?? "medium",
-            due_date: task.due_date ?? "",
-        });
+    const form = useForm(initialTaskData(task));
 
+    useEffect(() => {
+        form.setData(initialTaskData(task));
         firstRender.current = true;
-        setWasSaved(false);
     }, [task.id]);
 
     useEffect(() => {
@@ -42,43 +35,31 @@ export default function TaskAside({ task, onClose }) {
         }
 
         const timeout = setTimeout(() => {
-            setIsSaving(true);
-            setWasSaved(false);
-
-            router.patch(route("tasks.update", task.id), data, {
+            form.patch(route("tasks.update", task.id), {
                 preserveScroll: true,
                 preserveState: true,
                 only: ["tasks"],
-                onSuccess: () => {
-                    setWasSaved(true);
-                },
-                onFinish: () => {
-                    setIsSaving(false);
-                },
             });
         }, 700);
 
         return () => clearTimeout(timeout);
-    }, [data, task.id]);
+    }, [form.data, task.id]);
 
     function updateField(field, value) {
-        setData((current) => ({
-            ...current,
-            [field]: value,
-        }));
+        form.setData(field, value);
     }
 
     return (
         <aside className="w-96 shrink-0 border-l border-orbit-border flex flex-col bg-orbit-dark">
             <div className="h-16 px-6 border-b border-zinc-800 flex items-center justify-between">
                 <div>
-                    <h2 className="text-sm font-semibold">
-                        Detalhes da tarefa
-                    </h2>
+                    <h2 className="text-sm font-semibold">{t(".title")}</h2>
 
                     <p className="text-[11px] text-zinc-500 mt-0.5">
-                        {isSaving && "Salvando..."}
-                        {!isSaving && wasSaved && "Salvo automaticamente"}
+                        {form.processing && t(".saving")}
+                        {!form.processing &&
+                            form.recentlySuccessful &&
+                            t(".autosave")}
                     </p>
                 </div>
 
@@ -95,7 +76,7 @@ export default function TaskAside({ task, onClose }) {
                 <div>
                     <input
                         type="text"
-                        value={data.title}
+                        value={form.data.title}
                         onChange={(e) => updateField("title", e.target.value)}
                         className="w-full bg-transparent border-none p-0 text-xl font-bold text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:ring-0"
                     />
@@ -103,71 +84,40 @@ export default function TaskAside({ task, onClose }) {
 
                 <div>
                     <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-widest mb-4">
-                        Status e Prioridade
+                        {t(".sections.status_priority")}
                     </p>
 
                     <div className="space-y-4">
-                        <div>
-                            <label className="block text-sm text-zinc-400 mb-2">
-                                Status
-                            </label>
+                        <Select
+                            value={form.data.status}
+                            onChange={(e) =>
+                                updateField("status", e.target.value)
+                            }
+                            label={t(".fields.status")}
+                            options={Object.values(TaskStatus)}
+                            translationKey="tasks.status"
+                        />
 
-                            <select
-                                value={data.status}
-                                onChange={(e) =>
-                                    updateField("status", e.target.value)
-                                }
-                                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-orbit-light focus:outline-none focus:border-orange-500"
-                            >
-                                {Object.entries(TaskStatus).map(
-                                    ([key, value]) => (
-                                        <option key={key} value={value}>
-                                            {t(`tasks.status.${value}`)}
-                                        </option>
-                                    ),
-                                )}
-                            </select>
-                        </div>
-
-                        <div>
-                            <label className="block text-sm text-zinc-400 mb-2">
-                                Prioridade
-                            </label>
-
-                            <select
-                                value={data.priority}
-                                onChange={(e) =>
-                                    updateField("priority", e.target.value)
-                                }
-                                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-orbit-light focus:outline-none focus:border-orange-500"
-                            >
-                                {Object.entries(TaskPriority).map(
-                                    ([key, value]) => (
-                                        <option key={key} value={value}>
-                                            {t(`tasks.priority.${value}`)}
-                                        </option>
-                                    ),
-                                )}
-                            </select>
-                        </div>
+                        <Select
+                            value={form.data.priority}
+                            onChange={(e) =>
+                                updateField("priority", e.target.value)
+                            }
+                            label={t(".fields.priority")}
+                            options={Object.values(TaskPriority)}
+                            translationKey="tasks.priority"
+                        />
                     </div>
                 </div>
 
                 <div>
                     <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-widest mb-4">
-                        Datas
+                        {t(".sections.dates")}
                     </p>
 
                     <input
                         type="datetime-local"
-                        value={
-                            data.due_date
-                                ? new Date(data.due_date)
-                                      .toLocaleString("sv")
-                                      .replace(" ", "T")
-                                      .slice(0, 16)
-                                : ""
-                        }
+                        value={form.data.due_date}
                         onChange={(e) =>
                             updateField("due_date", e.target.value)
                         }
@@ -177,11 +127,11 @@ export default function TaskAside({ task, onClose }) {
 
                 <div>
                     <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-widest mb-4">
-                        Descrição
+                        {t(".sections.description")}
                     </p>
 
                     <RichEditor
-                        value={data.description}
+                        value={form.data.description}
                         onChange={(value) => updateField("description", value)}
                     />
                 </div>
@@ -193,7 +143,7 @@ export default function TaskAside({ task, onClose }) {
                     className="w-full py-2.5 rounded-xl border border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-900 transition-all text-xs font-semibold flex items-center justify-center gap-2"
                 >
                     <Icon icon="lucide:archive" />
-                    Arquivar Tarefa
+                    {t(".archive")}
                 </button>
             </div>
         </aside>

@@ -19,9 +19,9 @@ class Task extends Model
             'status' => TaskStatus::class,
             'priority' => TaskPriority::class,
             'description' => 'array',
-            'due_date' => 'datetime',
-            'scheduled_at' => 'datetime',
-            'completed_at' => 'datetime',
+            'due_date' => 'datetime:Y-m-d\TH:i',
+            'scheduled_at' => 'datetime:Y-m-d\TH:i',
+            'completed_at' => 'datetime:Y-m-d\TH:i',
         ];
     }
 
