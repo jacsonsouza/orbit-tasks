@@ -1,8 +1,4 @@
-@import 'tailwindcss';
-
-@plugin '@tailwindcss/forms';
-
-@plugin '@tailwindcss/forms';
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -11,15 +7,24 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-  --font-sans:
-    Figtree, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans:
+        Figtree, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
 @theme {
-  --font-sans:
-    Figtree, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans:
+        Figtree, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@theme {
+    --color-orbit-accent: #f53003;
+    --color-orbit-dark: #0f0f0f;
+    --color-orbit-light: #ffffff;
+    --color-orbit-card: #141414;
+    --color-orbit-input: #1a1a1a;
+    --color-orbit-border: #262626;
 }
 
 /*
@@ -31,13 +36,13 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentcolor);
+    }
 }
 
 /*
@@ -49,11 +54,40 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentcolor);
+    }
+}
+
+@layer base {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        color: #ffff;
+    }
+}
+
+/* Components */
+
+@layer components {
+    .input-orbit {
+        @apply bg-orbit-input border border-orbit-border
+           rounded-xl text-orbit-light py-3 px-4 w-full focus:ring-orbit-accent;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2
+         bg-orbit-accent text-orbit-light font-bold py-3.5 px-7 rounded-xl cursor-pointer hover:bg-orbit-accent/80;
+    }
+
+    .scroll-hidden {
+        @apply [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden;
+    }
 }
